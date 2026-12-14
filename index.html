@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b45">
+  <meta name="description" content="EcoSmart membantu belajar memilah dan mencatat sampah.">
+  <title>EcoSmart — Smart Waste Management</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <style>
+    :root{--green:#176b45;--green2:#e8f4ec;--ink:#183328;--muted:#66776e;--line:#dce8df;--bg:#f5f8f5;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{background:linear-gradient(120deg,#145638,#27915b);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+    .wrap{max-width:760px;margin:auto;padding:0 14px 28px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+    .logo{width:42px;height:42px;border-radius:13px;background:#ffffff24;display:grid;place-items:center;font-size:24px}
+    .tag{font-size:11px;letter-spacing:1.5px;opacity:.8}.hero{margin-top:22px}.hero h1{font-size:27px;line-height:1.2;margin:4px 0 8px}.hero p{margin:0;opacity:.9;font-size:14px}
+    .total{margin-top:18px;background:#ffffff20;border:1px solid #ffffff30;border-radius:16px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
+    .total strong{font-size:27px}.main{margin-top:-12px;position:relative}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:16px;margin:13px 0;box-shadow:0 3px 12px #173c2410}
+    h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 5px}.muted{color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{border:1px solid var(--line);border-radius:13px;background:white;padding:14px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+    .tile .emoji{font-size:25px;display:block;margin-bottom:5px}.tile b{font-size:14px}.tile small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+    button.primary{border:0;background:var(--green);color:white;border-radius:11px;padding:12px 15px;font-weight:700;cursor:pointer}
+    button.secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;padding:10px 13px;cursor:pointer}
+    input,select{width:100%;padding:12px;border:1px solid #cbdacf;border-radius:10px;background:white;color:var(--ink);font:inherit;margin:5px 0 12px}
+    label{font-size:13px;font-weight:650}.tabs{position:sticky;bottom:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:6px;background:#ffffffed;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 24px #173c2420;backdrop-filter:blur(10px)}
+    .tabs button{border:0;background:transparent;color:var(--muted);padding:8px 2px;border-radius:10px;font-size:11px;cursor:pointer}.tabs button.active{background:var(--green2);color:var(--green);font-weight:800}
+    .tabs span{display:block;font-size:19px}.page{display:none}.page.active{display:block}.result{background:var(--green2);border-radius:12px;padding:13px;margin-top:12px}
+    .pill{display:inline-block;background:var(--green2);color:var(--green);padding:3px 9px;border-radius:30px;font-size:12px;font-weight:700}
+    .record{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .bar{height:13px;background:#edf1ed;border-radius:20px;overflow:hidden;display:flex}.bar span:first-child{background:#319768}.bar span:last-child{background:#e5b64d}
+    .notice{font-size:12px;color:var(--muted);text-align:center;padding:12px}
+    @media(min-width:600px){header{padding-left:max(22px,calc((100% - 730px)/2));padding-right:max(22px,calc((100% - 730px)/2))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="logo">♻️</div><div>EcoSmart<div class="tag">SMART WASTE MANAGEMENT</div></div></div>
+  <div class="hero"><div style="font-size:13px">Selamat datang, Eco Hero!</div><h1>Small Action,<br>Big Impact.</h1><p>Mulai langkah kecil untuk lingkungan yang lebih bersih.</p></div>
+  <div class="total"><div><div style="font-size:12px;opacity:.85">Total sampah tercatat</div><strong id="total">0 kg</strong></div><div style="font-size:34px">🌍</div></div>
+</div></header>
+<div class="wrap main">
+  <section class="page active" id="home">
+    <div class="grid">
+      <div class="card"><div style="font-size:23px">🌿</div><strong id="organic">0 kg</strong><div class="muted">Organik</div></div>
+      <div class="card"><div style="font-size:23px">♻️</div><strong id="inorganic">0 kg</strong><div class="muted">Anorganik</div></div>
+    </div>
+    <div class="card"><h2>Menu utama</h2><div class="grid">
+      <button class="tile" data-open="sort"><span class="emoji">🔎</span><b>Kenali sampah</b><small>Identifikasi kategori</small></button>
+      <button class="tile" data-open="guide"><span class="emoji">📖</span><b>Panduan</b><small>Belajar pengelolaan</small></button>
+      <button class="tile" data-open="record"><span class="emoji">📝</span><b>Catatan</b><small>Input berat sampah</small></button>
+      <button class="tile" data-open="stats"><span class="emoji">📊</span><b>Statistik</b><small>Lihat ringkasan</small></button>
+    </div></div>
+    <div class="card"><h2>💡 Eco Tips</h2><p class="muted">Bawa botol minum dan tas belanja pakai ulang untuk mengurangi sampah sekali pakai.</p></div>
+  </section>
+  <section class="page" id="sort">
+    <div class="card"><h2>Kenali Sampah 🔎</h2><p class="muted">Pilih salah satu contoh sampah untuk melihat kategori dan saran penanganannya.</p>
+      <div class="grid" id="wasteChoices">
+        <button class="tile" data-waste="Sisa makanan"><span class="emoji">🍌</span><b>Sisa makanan</b></button>
+        <button class="tile" data-waste="Daun kering"><span class="emoji">🍂</span><b>Daun kering</b></button>
+        <button class="tile" data-waste="Botol plastik"><span class="emoji">🧴</span><b>Botol plastik</b></button>
+        <button class="tile" data-waste="Kertas"><span class="emoji">📄</span><b>Kertas</b></button>
+        <button class="tile" data-waste="Kaleng"><span class="emoji">🥫</span><b>Kaleng</b></button>
+        <button class="tile" data-waste="Baterai bekas"><span class="emoji">🔋</span><b>Baterai bekas</b></button>
+      </div><div id="sortResult" class="result muted">Pilih jenis sampah di atas.</div>
+    </div>
+  </section>
+  <section class="page" id="guide">
+    <div class="card"><h2>Panduan Pengelolaan 📖</h2>
+      <h3>🌿 Sampah organik</h3><p class="muted">Contoh: sisa makanan dan daun. Pisahkan, lalu olah menjadi kompos dengan metode yang sesuai.</p><hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      <h3>♻️ Sampah anorganik</h3><p class="muted">Contoh: botol plastik, kertas, dan kaleng. Bersihkan, keringkan, lalu pilah sesuai material untuk didaur ulang.</p><hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      <h3>⚠️ Sampah B3</h3><p class="muted">Contoh: baterai bekas. Jangan dicampur dengan sampah biasa. Simpan dengan aman dan serahkan ke fasilitas pengumpulan limbah B3.</p>
+    </div>
+    <div class="card"><h2>Prinsip 3R</h2><p class="muted"><b>Reduce:</b> kurangi barang sekali pakai.<br><b>Reuse:</b> gunakan kembali barang yang masih layak.<br><b>Recycle:</b> daur ulang material yang memungkinkan.</p></div>
+  </section>
+  <section class="page" id="record">
+    <div class="card"><h2>Catat Sampah 📝</h2><p class="muted">Masukkan sampah yang benar-benar sudah dipilah atau dikelola.</p>
+      <label for="type">Kategori</label><select id="type"><option value="organik">Organik</option><option value="anorganik">Anorganik</option></select>
+      <label for="wasteName">Nama sampah</label><input id="wasteName" placeholder="Contoh: botol plastik">
+      <label for="weight">Berat (kg)</label><input id="weight" type="number" min="0.01" max="1000" step="0.01" placeholder="Contoh: 0.5">
+      <button class="primary" id="save">+ Simpan catatan</button><p id="message" class="muted" role="status"></p>
+    </div>
+    <div class="card"><h2>Riwayat catatan</h2><div id="history" class="muted">Belum ada catatan.</div></div>
+  </section>
+  <section class="page" id="stats">
+    <div class="card"><h2>Statistik 📊</h2><div class="muted">Total sampah tercatat</div><div style="font-size:30px;font-weight:800" id="statTotal">0 kg</div></div>
+    <div class="card"><h3>Komposisi sampah</h3><div class="bar"><span id="orgBar" style="width:0%"></span><span id="inoBar" style="width:0%"></span></div><div class="muted" style="display:flex;justify-content:space-between;margin-top:10px"><span>🌿 Organik: <b id="statOrg">0 kg</b></span><span>♻️ Anorganik: <b id="statIno">0 kg</b></span></div></div>
+    <div class="card"><button class="secondary" id="reset">Hapus data demo</button><p class="muted">Data tersimpan di browser/perangkat ini. Data tidak otomatis tersinkron ke perangkat lain.</p></div>
+  </section>
+  <nav class="tabs" aria-label="Navigasi utama">
+    <button class="active" data-tab="home"><span>🏠</span>Beranda</button><button data-tab="sort"><span>🔎</span>Pilah</button><button data-tab="guide"><span>📖</span>Panduan</button><button data-tab="record"><span>📝</span>Catatan</button><button data-tab="stats"><span>📊</span>Statistik</button>
+  </nav>
+  <div class="notice">EcoSmart • Prototype v1.0 • Edukasi lingkungan</div>
+</div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const key='ecosmart-records-v1';
+ let records=[];try{records=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
+ const info={
+ 'Sisa makanan':['Organik','Dapat diolah menjadi kompos. Pisahkan dari sampah anorganik.'],
+ 'Daun kering':['Organik','Dapat dikomposkan atau dijadikan mulsa tanaman.'],
+ 'Botol plastik':['Anorganik','Kosongkan, bilas, keringkan, lalu kumpulkan untuk didaur ulang.'],
+ 'Kertas':['Anorganik','Pastikan kering dan bersih sebelum disetorkan ke bank sampah.'],
+ 'Kaleng':['Anorganik','Bersihkan dan kumpulkan sesuai jenis logamnya.'],
+ 'Baterai bekas':['B3','Jangan dibuang ke tempat sampah biasa. Serahkan ke fasilitas pengumpulan limbah B3.']
+ };
+ function show(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));window.scrollTo({top:0,behavior:'smooth'})}
+ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+ document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.open)));
+ document.querySelectorAll('[data-waste]').forEach(b=>b.addEventListener('click',()=>{let [c,d]=info[b.dataset.waste];$('sortResult').innerHTML='<b>'+b.dataset.waste+'</b><br><span class="pill">'+c+'</span><p>'+d+'</p>'}));
+ const fmt=n=>Number(n).toLocaleString('id-ID',{maximumFractionDigits:2});
+ function render(){
+  const org=records.filter(r=>r.type==='organik').reduce((s,r)=>s+r.weight,0),ino=records.filter(r=>r.type==='anorganik').reduce((s,r)=>s+r.weight,0),sum=org+ino;
+  $('total').textContent=fmt(sum)+' kg';$('organic').textContent=fmt(org)+' kg';$('inorganic').textContent=fmt(ino)+' kg';$('statTotal').textContent=fmt(sum)+' kg';$('statOrg').textContent=fmt(org)+' kg';$('statIno').textContent=fmt(ino)+' kg';
+  $('orgBar').style.width=(sum?org/sum*100:0)+'%';$('inoBar').style.width=(sum?ino/sum*100:0)+'%';
+  $('history').innerHTML=records.length?records.slice().reverse().map(r=>'<div class="record"><span>'+escapeHtml(r.name)+' <span class="muted">('+r.type+')</span></span><b>'+fmt(r.weight)+' kg</b></div>').join(''):'Belum ada catatan.';
+ }
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ $('save').addEventListener('click',()=>{let name=$('wasteName').value.trim(),weight=Number($('weight').value),type=$('type').value;if(!name||!Number.isFinite(weight)||weight<=0||weight>1000){$('message').textContent='Isi nama dan berat yang valid (lebih dari 0 sampai 1000 kg).';return}records.push({name,weight,type});try{localStorage.setItem(key,JSON.stringify(records));$('message').textContent='Catatan tersimpan di perangkat ini.'}catch(e){$('message').textContent='Penyimpanan browser tidak tersedia.'}$('wasteName').value='';$('weight').value='';render()});
+ $('reset').addEventListener('click',()=>{if(confirm('Hapus semua catatan pada perangkat ini?')){records=[];localStorage.removeItem(key);render()}});
+ render();
+ if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body></html>
